@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: ../server
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}
+        PIP_TRUSTED_HOST: ${PIP_TRUSTED_HOST:-mirrors.aliyun.com}
+    container_name: auto-bookkeeping-api
+    restart: unless-stopped
+    environment:
+      BOOKKEEPING_DB_PATH: /data/bookkeeping.db
+    volumes:
+      - bookkeeping-data:/data
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: auto-bookkeeping-nginx
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+    environment:
+      APK_FILE_NAME: ${APK_FILE_NAME:-jileme.apk}
+      APK_VERSION: ${APK_VERSION:-1.0.0}
+    volumes:
+      - ./nginx.http.conf.template:/etc/nginx/templates/nginx.http.conf.template:ro
+      - ./nginx-entrypoint.sh:/opt/bootstrap-nginx.sh:ro
+      - ./www/index.html.template:/etc/nginx/templates/index.html.template:ro
+      - ./www/downloads:/usr/share/nginx/html/downloads:ro
+    command:
+      - /bin/sh
+      - /opt/bootstrap-nginx.sh
+
+volumes:
+  bookkeeping-data:

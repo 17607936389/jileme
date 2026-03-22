@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jileme | APK Download</title>
+    <meta
+      name="description"
+      content="Jileme is an Android auto-bookkeeping app with a direct APK download served from your public server."
+    >
+    <style>
+      :root {
+        --card: rgba(252, 249, 242, 0.82);
+        --ink: #18392c;
+        --muted: #61756b;
+        --primary: #1f5d41;
+        --secondary: #d98d58;
+        --border: rgba(24, 57, 44, 0.08);
+        --shadow: 0 30px 80px rgba(31, 49, 38, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 18%, rgba(225, 183, 126, 0.28), transparent 20%),
+          radial-gradient(circle at 84% 14%, rgba(67, 119, 93, 0.20), transparent 26%),
+          radial-gradient(circle at 80% 82%, rgba(217, 141, 88, 0.20), transparent 24%),
+          linear-gradient(180deg, #f4ede2 0%, #e8ebe3 100%);
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 48px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 44px;
+        border: 1px solid var(--border);
+        border-radius: 36px;
+        background:
+          linear-gradient(135deg, rgba(20, 52, 39, 0.96), rgba(45, 106, 74, 0.92) 62%, rgba(224, 140, 91, 0.88));
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -48px;
+        top: -48px;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        filter: blur(6px);
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(42px, 7vw, 76px);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        color: #fcfaf4;
+      }
+
+      .subtitle {
+        max-width: 560px;
+        margin: 18px 0 0;
+        font-size: 18px;
+        line-height: 1.85;
+        color: rgba(252, 250, 244, 0.82);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .chip {
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(252, 250, 244, 0.14);
+        color: #fcfaf4;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+      }
+
+      .phone-card {
+        justify-self: end;
+        width: min(100%, 360px);
+        padding: 22px;
+        border-radius: 30px;
+        background: rgba(255, 251, 245, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        color: #fff9ef;
+      }
+
+      .mock-title {
+        font-size: 15px;
+        opacity: 0.88;
+      }
+
+      .mock-amount {
+        margin-top: 12px;
+        font-size: 42px;
+        font-weight: 700;
+      }
+
+      .mock-bars {
+        display: grid;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .mock-bar {
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+      }
+
+      .mock-bar > span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #e5c38a, #f6efe3);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+        gap: 22px;
+        margin-top: 24px;
+      }
+
+      .card {
+        padding: 28px;
+        border-radius: 30px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: 0 18px 36px rgba(49, 67, 56, 0.08);
+        backdrop-filter: blur(12px);
+      }
+
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .card h2 {
+        margin: 12px 0 0;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+        line-height: 1.9;
+        font-size: 16px;
+      }
+
+      ul {
+        padding-left: 20px;
+        margin: 16px 0 0;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 54px;
+        padding: 0 24px;
+        border-radius: 18px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 700;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--primary), #2f7250);
+        color: #f8f5ef;
+        box-shadow: 0 18px 30px rgba(31, 93, 65, 0.18);
+      }
+
+      .button-secondary {
+        border: 1px solid rgba(24, 57, 44, 0.16);
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.52);
+      }
+
+      .meta {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .meta-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.52);
+        border: 1px solid rgba(24, 57, 44, 0.06);
+      }
+
+      .meta-item strong {
+        font-size: 14px;
+      }
+
+      .meta-item span {
+        color: var(--muted);
+        font-size: 14px;
+        text-align: right;
+        word-break: break-all;
+      }
+
+      .footer {
+        margin-top: 24px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          padding: 28px;
+        }
+
+        .hero-grid,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .phone-card {
+          justify-self: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Jileme</h1>
+            <p class="subtitle">
+              A direct Android APK download page for the auto-bookkeeping app. Share the public IP page link and users can download the latest build from your own server.
+            </p>
+            <div class="chips">
+              <span class="chip">Version ${APK_VERSION}</span>
+              <span class="chip">Android APK</span>
+              <span class="chip">Author: He Zhihao</span>
+            </div>
+          </div>
+          <div class="phone-card">
+            <div class="mock-title">Monthly Spending</div>
+            <div class="mock-amount">CNY 1,826.40</div>
+            <div class="mock-bars">
+              <div class="mock-bar"><span style="width: 86%"></span></div>
+              <div class="mock-bar"><span style="width: 68%"></span></div>
+              <div class="mock-bar"><span style="width: 52%"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="eyebrow">Download</div>
+          <h2>Download The Android APK</h2>
+          <p>
+            This page works directly on your public server IP. No domain name or HTTPS certificate is required for testers to download the APK.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="/downloads/${APK_FILE_NAME}">Download Android APK</a>
+            <a class="button button-secondary" href="/api/health">API Health</a>
+          </div>
+          <ul>
+            <li>Download URL: <span id="download-url">/downloads/${APK_FILE_NAME}</span></li>
+            <li>API Base URL: <span id="api-base-url">/api</span></li>
+            <li>Legacy API endpoints such as <code>/summary</code> and <code>/transactions</code> remain available for older app builds.</li>
+          </ul>
+        </article>
+
+        <aside class="card">
+          <div class="eyebrow">Release</div>
+          <h2>Current Release</h2>
+          <div class="meta">
+            <div class="meta-item">
+              <strong>Public Host</strong>
+              <span id="public-host">Current host</span>
+            </div>
+            <div class="meta-item">
+              <strong>APK File</strong>
+              <span>${APK_FILE_NAME}</span>
+            </div>
+            <div class="meta-item">
+              <strong>App Version</strong>
+              <span>${APK_VERSION}</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <p class="footer">Jileme Android Download</p>
+    </main>
+
+    <script>
+      const origin = window.location.origin;
+      const downloadPath = "/downloads/${APK_FILE_NAME}";
+      document.getElementById("public-host").textContent = origin;
+      document.getElementById("download-url").textContent = `${origin}${downloadPath}`;
+      document.getElementById("api-base-url").textContent = `${origin}/api`;
+    </script>
+  </body>
+</html>

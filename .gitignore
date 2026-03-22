@@ -1,0 +1,37 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local env
+.env
+*.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+server/.venv/
+server/bookkeeping.db
+server/local-server.log
+
+# Flutter / Android build outputs
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+
+# Release/export artifacts
+release/
+deploy/www/downloads/*.apk
+deploy/www/downloads/*.APK
+!deploy/www/downloads/.gitkeep
+*.apk
+*.APK
